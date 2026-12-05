@@ -1,0 +1,19 @@
+[package]
+name = "flashlight-hook"
+description = "flashlight_hook.dll: loaded into explorer.exe by a thread-specific WH_GETMESSAGE hook."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+name = "flashlight_hook"
+crate-type = ["cdylib"]
+
+[dependencies]
+flashlight-core.workspace = true
+flashlight-win.workspace = true
+windows.workspace = true

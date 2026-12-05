@@ -1,0 +1,26 @@
+# Desktop Flashlight settings.
+
+# Master switch. false draws every icon normally.
+enabled = true
+
+# Icons whose bounds come within this many logical pixels of the cursor are drawn (scaled by the monitor's DPI).
+radius = 160
+
+# Opacity of icons outside the radius, in percent.
+idle_opacity = 0
+
+# Fade between states. false switches hard on/off and ignores idle_opacity.
+fade = true
+fade_in_ms = 120
+fade_out_ms = 400
+# Frames per second while icons fade (10-100). 30 halves Explorer's redrawing during fades, slightly less smooth.
+fade_fps = 60
+
+# Fade lit icons out after the mouse rests this long; 0 keeps them lit.
+hide_after_idle_ms = 1500
+
+# Selected icons are always drawn while the desktop is the active window.
+always_show_selected = true
+
+# Global hotkey that toggles the flashlight, e.g. "Ctrl+Shift+F12"; "" disables it.
+hotkey = "Ctrl+Alt+F"

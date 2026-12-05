@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/win",
+    "crates/hook",
+    "crates/controller",
+    "crates/playground",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+license = "MIT"
+authors = ["LeagueRaINi"]
+repository = "https://github.com/LeagueRaINi/desktop-flashlight"
+publish = false
+
+[workspace.dependencies]
+flashlight-core = { path = "crates/core" }
+flashlight-win = { path = "crates/win" }
+anyhow = "1"
+embed-manifest = "1.5"
+embed-resource = "3"
+global-hotkey = "0.11"
+log = "0.4"
+clap = { version = "4", features = ["derive"] }
+notify = "9"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11"
+simplelog = "0.12"
+toml = "1"
+windows = { version = "0.101", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+# The hook DLL runs inside explorer.exe and relies on catch_unwind at every
+# FFI boundary. `abort` would turn any panic into an Explorer crash.
+[profile.dev]
+panic = "unwind"
+
+[profile.release]
+panic = "unwind"

@@ -1,0 +1,12 @@
+[package]
+name = "flashlight-core"
+description = "Platform-independent logic for Desktop Flashlight: config, geometry, draw decisions."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]

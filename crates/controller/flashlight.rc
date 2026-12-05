@@ -1,0 +1,2 @@
+// Resource ID 1 is the app icon (see APP_ICON_ID in src/tray.rs).
+1 ICON "../../assets/icon/flashlight.ico"
